@@ -27,7 +27,7 @@ if (isset($_POST['register'])) {
             $stmt->bind_param("sss", $username, $email, $hash);
             $stmt->execute();
 
-            echo "<script>alert('Register berhasil'); window.location='login.php';</script>";
+            echo "<script>alert('Register berhasil'); window.location='../auth/login.php';</script>";
         }
     }
 }

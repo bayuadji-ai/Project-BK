@@ -117,10 +117,10 @@ if ($_SESSION['role'] !== 'siswa') {
         }
 
         .welcome-box {
-            background: linear-gradient(90deg, #2196f3, #4fc3f7);
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
             border-radius: 20px;
             padding: 30px;
-            color: white;
+            color: black;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -216,6 +216,32 @@ if ($_SESSION['role'] !== 'siswa') {
             text-decoration: underline;
         }
 
+        .footer {
+    background-color: #0d1b2a !important;
+    color: #ffffff !important;
+}
+
+.footer * {
+    color: #ffffff !important;
+}
+
+.footer a {
+    color: #cbd5e1 !important;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #ffffff !important;
+}
+
+.footer p {
+    color: #cbd5e1 !important;
+}
+
+.footer hr {
+    border-color: rgba(255,255,255,0.3) !important;
+}
+
         /* Desktop layout */
         @media (min-width: 768px) {
             .main-wrapper {
@@ -257,117 +283,162 @@ if ($_SESSION['role'] !== 'siswa') {
             <a href="dashboard_siswa.php" class="active"><i class="bi bi-house-door"></i> Home</a>
             <a href="../public/curhat.php"><i class="bi bi-book"></i> Curhat Antonim</a>
             <a href="../public/materi.php"><i class="bi bi-pencil"></i> Sumber Belajar</a>
-            <a href="daftar_kursus.php"><i class="bi bi-backpack4"></i> Daftar Kursus</a>
-            <a href="modul_siswa.php"><i class="bi bi-journal-text"></i></i> Modul Belajar</a>
+            <a href="../public/layanan_konseling.php"><i class="bi bi-backpack4"></i> Layanan Konseling</a>
+            <a href="../public/kebijakan.php"><i class="bi bi-journal-text"></i></i> Kebijakan & Keamanan</a>
             <a href="../auth/logout.php" class="red"><i class="bi bi-box-arrow-left"></i> Logout</a>
-            <a href="profile_siswa.php"><i class="bi bi-person-circle"></i></i> Profile</a>
+            <a href="../public/bantuan.php"><i class="bi bi-person-circle"></i></i> Bantuan</a>
         </div>
 
         <!-- Konten Utama -->
         <div class="main">
-            <div class="welcome-box">
-                <div>
-                    <h1>Halo, Selamat Datang <?= $_SESSION['username']; ?></h1>
-                    <p>Semangat belajar hari ini ya! Yuk, mulai dari menu-menu menarik di bawah ini.</p>
-                </div>
-                <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" alt="Siswa" />
-            </div>
+    <div class="welcome-box">
+        <div>
+            <h1>Halo, Selamat Datang <?= $_SESSION['username']; ?></h1>
+            <p>Platform ini bantu lu buat belajar, curhat, dan dapet dukungan dari konselor. Jangan dipendem sendiri.</p>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" alt="Siswa" />
+    </div>
 
-            <section class="tools-belajar">
-                <div class="overlay-box">
-                    <h2>🛠️ Tools Belajar Pilihan</h2>
-                    <p>Gunakan alat bantu ini untuk mempercepat pemahamanmu!</p>
-                    <ul>
-                        <li>🤖 <a href="https://chat.openai.com/" target="_blank">Tool AI Bantu Tugas</a></li>
-                        <li>🧮 <a href="https://www.desmos.com/scientific" target="_blank">Kalkulator Ilmiah Online</a></li>
-                        <li>📖 <a href="https://buku.kemdikbud.go.id/" target="_blank">Buku Gratis Kemdikbud</a></li>
-                    </ul>
-                </div>
-            </section>
+    <section class="tools-belajar">
+        <div class="overlay-box">
+            <h2>🚀 Tools Pendukung</h2>
+            <p>Gunakan tools ini biar belajar dan ngerjain tugas lebih efisien.</p>
+            <ul>
+                <li>🤖 <a href="https://chat.openai.com/" target="_blank">AI Bantu Tugas & Belajar</a></li>
+                <li>🧮 <a href="https://www.desmos.com/scientific" target="_blank">Kalkulator Online</a></li>
+                <li>📖 <a href="https://buku.kemdikbud.go.id/" target="_blank">Buku Gratis</a></li>
+            </ul>
+        </div>
+    </section>
 
-            <div class="menu-grid">
-                <div class="card-menu pink">
-                    <h3>📘 Materi Populer</h3>
-                    <p>Akses materi terfavorit pilihan siswa lainnya!</p>
-                </div>
-                <div class="card-menu green">
-                    <h3>✏️ Latihan Harian</h3>
-                    <p>Latihan setiap hari agar makin mantap!</p>
-                </div>
-                <div class="card-menu orange">
-                    <h3>🧠 Quiz Mingguan</h3>
-                    <p>Uji kemampuanmu melalui kuis tiap pekan.</p>
-                </div>
-                <div class="card-menu purple">
-                    <h3>🎯 Target Belajar</h3>
-                    <p>Atur target dan capai tujuan belajarmu!</p>
-                </div>
-            </div>
-
-            <div class="mt-5 p-4 rounded" style="background-color: #e3f2fd;">
-                <h4><i class="bi bi-chat-quote text-primary"></i> Kutipan Hari Ini</h4>
-                <blockquote class="blockquote mt-3 mb-0">
-                    <p>"Belajarlah dari masa lalu, hiduplah untuk hari ini, dan berharaplah untuk hari esok. Yang penting adalah jangan berhenti bertanya."</p>
-                    <footer class="blockquote-footer">Albert Einstein</footer>
-                </blockquote>
-            </div>
-
-            <div class="mt-5">
-                <h4><i class="bi bi-lightning-charge text-primary"></i> Tips Belajar Minggu Ini</h4>
-                <div class="row mt-3">
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body">
-                                <h5 class="card-title">Fokus 25 Menit</h5>
-                                <p class="card-text">Gunakan teknik Pomodoro: 25 menit fokus belajar, 5 menit istirahat. Ulangi 4x, lalu istirahat panjang.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body">
-                                <h5 class="card-title">Belajar Sambil Ajar</h5>
-                                <p class="card-text">Coba ajarkan kembali materi ke teman atau pura-pura jadi guru. Itu cara ampuh untuk memahami!</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body">
-                                <h5 class="card-title">Cicil, Jangan Ngebut</h5>
-                                <p class="card-text">Belajar sedikit demi sedikit setiap hari jauh lebih efektif daripada kebut semalam!</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-5">
-                <h4><i class="bi bi-calendar-week text-success"></i> Agenda Pekan Ini</h4>
-                <div class="row mt-3">
-                    <div class="col-md-6 mb-3">
-                        <div class="card shadow-sm border-start border-4 border-success">
-                            <div class="card-body">
-                                <h6 class="card-subtitle mb-1 text-muted">Senin, 9 Juni</h6>
-                                <h5 class="card-title">Ujian Matematika</h5>
-                                <p class="card-text">Persiapkan dengan latihan soal di ruang latihan, fokus di bab Pecahan & Aljabar.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <div class="card shadow-sm border-start border-4 border-warning">
-                            <div class="card-body">
-                                <h6 class="card-subtitle mb-1 text-muted">Kamis, 12 Juni</h6>
-                                <h5 class="card-title">Belajar Seru Dengan JavaScript</h5>
-                                <p class="card-text">Jangan lupa lihat modul pemrograman terbaru yang membahas tentang JavaScript.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+    <div class="menu-grid">
+        <div class="card-menu pink">
+            <h3>🧠 Curhat Antonim</h3>
+            <p>Tulis masalah lu secara anonim. Aman, gak ada yang tau identitas lu.</p>
+        </div>
+        <div class="card-menu green">
+            <h3>📚 Sumber Belajar</h3>
+            <p>Akses materi pembelajaran yang udah disiapin BK.</p>
+        </div>
+        <div class="card-menu orange">
+            <h3>💬 Layanan Konseling</h3>
+            <p>Hubungi konselor langsung via WhatsApp kalau butuh bantuan serius.</p>
+        </div>
+        <div class="card-menu purple">
+            <h3>🔐 Privasi Aman</h3>
+            <p>Data dan curhat lu dijaga. Sistem ini dibuat untuk keamanan siswa.</p>
         </div>
     </div>
+
+    <div class="mt-5 p-4 rounded" style="background-color: #e3f2fd;">
+        <h4><i class="bi bi-chat-quote text-primary"></i> Insight Hari Ini</h4>
+        <blockquote class="blockquote mt-3 mb-0">
+            <p>"Masalah yang dipendam lama-lama jadi beban. Cerita itu bukan lemah, itu langkah pertama buat berubah."</p>
+            <footer class="blockquote-footer">Self Reminder</footer>
+        </blockquote>
+    </div>
+
+    <div class="mt-5">
+        <h4><i class="bi bi-lightning-charge text-primary"></i> Tips Buat Kamu</h4>
+        <div class="row mt-3">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Jangan Dipendem</h5>
+                        <p class="card-text">Kalau lagi overthinking atau stress, langsung tulis di Curhat Antonim.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Manfaatin Materi</h5>
+                        <p class="card-text">Jangan cuma dibuka, tapi pahamin. Materi di sini dibuat buat bantu kamu.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Kontak Konselor</h5>
+                        <p class="card-text">Kalau masalah udah berat, langsung hubungi konselor. Jangan nunggu parah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h4><i class="bi bi-calendar-week text-success"></i> Aktivitas Disarankan</h4>
+        <div class="row mt-3">
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm border-start border-4 border-success">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-1 text-muted">Hari Ini</h6>
+                        <h5 class="card-title">Baca 1 Materi</h5>
+                        <p class="card-text">Minimal buka dan pahami 1 materi dari Sumber Belajar.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card shadow-sm border-start border-4 border-warning">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-1 text-muted">Minggu Ini</h6>
+                        <h5 class="card-title">Evaluasi Diri</h5>
+                        <p class="card-text">Kamu lagi baik-baik aja atau butuh bantuan? Jangan denial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+    </div>
+
+    <footer class="footer mt-5">
+  <div class="container py-4">
+    
+    <div class="row">
+
+      <!-- BRAND -->
+      <div class="col-12 col-md-4 mb-3">
+        <h5 class="fw-bold">Sistem Konseling Siswa</h5>
+        <p class="text-muted mb-0">
+          Platform untuk curhat anonim, layanan konseling, dan sumber belajar siswa.
+        </p>
+      </div>
+
+      <!-- MENU -->
+      <div class="col-6 col-md-4 mb-3">
+        <h6 class="fw-semibold">Menu</h6>
+        <ul class="list-unstyled">
+          <li><a class="footer-link">Dashboard</a></li>
+          <li><a class="footer-link">Curhat</a></li>
+          <li><a class="footer-link">Konseling</a></li>
+          <li>< class="footer-link">Materi</a></li>
+        </ul>
+      </div>
+
+      <!-- INFO -->
+      <div class="col-6 col-md-4 mb-3">
+        <h6 class="fw-semibold">Informasi</h6>
+        <ul class="list-unstyled">
+          <li><a href="" class="footer-link">Kebijakan</a></li>
+          <li><a href="" class="footer-link">Bantuan</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center text-muted small">
+      © <?= date('Y'); ?> SelfSpaceWithBK. All rights reserved.
+    </div>
+
+  </div>
+</footer>
 
     <!-- Script Sidebar -->
     <script>

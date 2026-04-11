@@ -83,9 +83,30 @@
   transform: translateY(-5px);
 }
 
-footer {
-  background: #ffffff;
-  border-top: 1px solid #eee;
+.footer {
+    background-color: #0d1b2a !important;
+    color: #ffffff !important;
+}
+
+.footer * {
+    color: #ffffff !important;
+}
+
+.footer a {
+    color: #cbd5e1 !important;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #ffffff !important;
+}
+
+.footer p {
+    color: #cbd5e1 !important;
+}
+
+.footer hr {
+    border-color: rgba(255,255,255,0.3) !important;
 }
 </style>
 
@@ -108,7 +129,7 @@ footer {
         <li class="nav-item"><a class="nav-link" href="../auth/login.php">Login</a></li>
         <li class="nav-item"><a class="nav-link" href="../auth/register.php">Register</a></li>
         <li class="nav-item"><a class="nav-link" href="TentangKami.php">Tentang Kami</a></li>
-        <li class="nav-item"><a class="nav-link" href="bantuan.php">Bantuan</a></li>
+        <li class="nav-item"><a class="nav-link" href="../public/bantuan2_.php">Bantuan</a></li>
       </ul>
     </div>
   </div>
@@ -127,15 +148,15 @@ footer {
     </p>
 
     <div class="mt-4">
-  <a href="curhat.php" class="btn btn-custom btn-curhat me-2">
+  <a class="btn btn-custom btn-curhat me-2">
     <i class="bi bi-chat-heart-fill"></i> Mulai Curhat
   </a>
 
-  <a href="belajar.php" class="btn btn-custom btn-sedih me-2">
+  <a class="btn btn-custom btn-sedih me-2">
     <i class="bi bi-emoji-frown-fill"></i> Aku Lagi Sedih
   </a>
 
-  <a href="belajar.php" class="btn btn-custom btn-baca">
+  <a class="btn btn-custom btn-baca">
     <i class="bi bi-book-fill"></i> Cuma Mau Baca
   </a>
 </div>
@@ -188,10 +209,49 @@ footer {
 </section>
 
 <!-- FOOTER -->
-<footer class="bg-white text-center p-3">
-  <a href="#" class="me-2">Privasi</a>
-  <a href="#" class="me-2">Darurat</a>
-  <a href="#">FAQ</a>
+<footer class="footer mt-5">
+  <div class="container py-4">
+    
+    <div class="row">
+
+      <!-- BRAND -->
+      <div class="col-12 col-md-4 mb-3">
+        <h5 class="fw-bold">Sistem Konseling Siswa</h5>
+        <p class="text-muted mb-0">
+          Platform untuk curhat anonim, layanan konseling, dan sumber belajar siswa.
+        </p>
+      </div>
+
+      <!-- MENU -->
+      <div class="col-6 col-md-4 mb-3">
+        <h6 class="fw-semibold">Menu</h6>
+        <ul class="list-unstyled">
+          <li><a href="dashboard_siswa.php" class="footer-link">Dashboard</a></li>
+          <li><a href="curhat.php" class="footer-link">Curhat</a></li>
+          <li><a href="konseling.php" class="footer-link">Konseling</a></li>
+          <li><a href="materi.php" class="footer-link">Materi</a></li>
+        </ul>
+      </div>
+
+      <!-- INFO -->
+      <div class="col-6 col-md-4 mb-3">
+        <h6 class="fw-semibold">Informasi</h6>
+        <ul class="list-unstyled">
+          <li><a href="kebijakan.php" class="footer-link">Kebijakan</a></li>
+          <li><a href="bantuan.php" class="footer-link">Bantuan</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center text-muted small">
+      © <?= date('Y'); ?> SelfSpaceWithBK. All rights reserved.
+    </div>
+
+  </div>
 </footer>
 
 <!-- SCRIPT -->

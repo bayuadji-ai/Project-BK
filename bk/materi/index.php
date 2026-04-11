@@ -13,6 +13,8 @@ if ($_SESSION['role'] !== 'bk') {
 <head>
     <meta charset="UTF-8">
     <title>Manajemen Materi</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -41,68 +43,74 @@ if ($_SESSION['role'] !== 'bk') {
 
     <!-- CARD WRAPPER -->
     <div class="card shadow-sm">
+    <div class="card-body table-responsive">
 
-        <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
 
-            <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>No</th>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th class="d-none d-md-table-cell">Isi</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
 
-                <thead class="table-dark">
-                    <tr>
-                        <th style="width:60px;">No</th>
-                        <th>Judul</th>
-                        <th>Kategori</th>
-                        <th>Isi</th>
-                        <th style="width:180px;">Aksi</th>
-                    </tr>
-                </thead>
+            <tbody>
 
-                <tbody>
+            <?php
+            $no = 1;
+            $query = mysqli_query($conn, "SELECT * FROM materi ORDER BY id DESC");
 
-                <?php
-                $no = 1;
-                $query = mysqli_query($conn, "SELECT * FROM materi ORDER BY id DESC");
+            while ($row = mysqli_fetch_assoc($query)) {
+            ?>
 
-                while ($row = mysqli_fetch_assoc($query)) {
-                ?>
+                <tr>
+                    <td class="text-center"><?= $no++; ?></td>
 
-                    <tr>
-                        <td><?= $no++; ?></td>
+                    <td>
+                        <b><?= $row['judul']; ?></b>
+                    </td>
 
-                        <td><b><?= $row['judul']; ?></b></td>
+                    <td>
+                        <span class="badge bg-secondary">
+                            <?= $row['kategori']; ?>
+                        </span>
+                    </td>
 
-                        <td>
-                            <span class="badge bg-secondary">
-                                <?= $row['kategori']; ?>
-                            </span>
-                        </td>
+                    <!-- ISI DIHILANGIN DI HP -->
+                    <td class="d-none d-md-table-cell">
+                        <?= substr($row['isi'], 0, 80); ?>...
+                    </td>
 
-                        <td>
-                            <?= substr($row['isi'], 0, 80); ?>...
-                        </td>
+                    <td>
+                        <div class="d-flex flex-column flex-md-row gap-1">
 
-                        <td>
                             <a href="edit.php?id=<?= $row['id']; ?>" 
-                               class="btn btn-warning btn-sm">
+                               class="btn btn-warning btn-sm w-100">
                                 Edit
                             </a>
 
                             <a href="../../process/delete_materi.php?id=<?= $row['id']; ?>" 
-                               class="btn btn-danger btn-sm"
+                               class="btn btn-danger btn-sm w-100"
                                onclick="return confirm('Yakin mau hapus materi ini?')">
                                 Hapus
                             </a>
-                        </td>
-                    </tr>
 
-                <?php } ?>
+                        </div>
+                    </td>
 
-                </tbody>
+                </tr>
 
-            </table>
+            <?php } ?>
 
-        </div>
+            </tbody>
+
+        </table>
 
     </div>
+</div>
 
 </div>
 

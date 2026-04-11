@@ -132,13 +132,6 @@
         </div>
       </div>
 
-      <div class="col-md-3">
-        <div class="card p-4 text-center">
-          <i class="bi bi-journal-text fs-2 text-warning"></i>
-          <p class="mt-3">Simpan catatan pribadi untuk refleksi diri</p>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>

@@ -13,6 +13,7 @@ if ($_SESSION['role'] !== 'bk') {
 <head>
     <meta charset="UTF-8">
     <title>Tambah Materi</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
@@ -37,8 +38,7 @@ if ($_SESSION['role'] !== 'bk') {
 
         <div class="card-body">
 
-            <form action="../../process/add_materi.php" method="POST">
-
+            <form action="../../process/add_materi.php" method="POST" enctype="multipart/form-data">
                 <!-- JUDUL -->
                 <div class="mb-3">
                     <label class="form-label">Judul Materi</label>
@@ -55,6 +55,10 @@ if ($_SESSION['role'] !== 'bk') {
                 <div class="mb-3">
                     <label class="form-label">Isi Materi</label>
                     <textarea name="isi" rows="6" class="form-control" placeholder="Tulis isi materi di sini..." required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <input type="file" name="pdf" accept="application/pdf">
                 </div>
 
                 <!-- BUTTON -->

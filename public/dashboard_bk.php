@@ -60,12 +60,14 @@ if ($_SESSION['role'] !== 'bk') {
                         <h5 class="card-title">
                             <i class="bi bi-archive me-2"></i>Manajemen Layanan Konseling
                         </h5>
-                        <a href="manajemen_modul.php" class="btn btn-primary mt-3">Lihat</a>
+                        <a href="../bk/konselor/index.php" class="btn btn-primary mt-3">Lihat</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
