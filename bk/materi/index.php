@@ -41,6 +41,12 @@ if ($_SESSION['role'] !== 'bk') {
 
     </div>
 
+    <?php if (isset($_GET['success'])): ?>
+    <div class="alert alert-success">
+        <?= $_GET['success']; ?>
+    </div>
+<?php endif; ?>
+
     <!-- CARD WRAPPER -->
     <div class="card shadow-sm">
     <div class="card-body table-responsive">

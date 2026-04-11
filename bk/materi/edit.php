@@ -21,6 +21,12 @@ $data = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM materi WHERE id=$i
 
     <h3>Edit Materi</h3>
 
+    <?php if (isset($_GET['error'])): ?>
+    <div class="alert alert-danger">
+        <?= $_GET['error']; ?>
+    </div>
+<?php endif; ?>
+
     <form action="../../process/update_materi.php" method="POST" enctype="multipart/form-data">
 
         <input type="hidden" name="id" value="<?= $data['id']; ?>">
@@ -43,15 +49,35 @@ $data = mysqli_fetch_assoc(mysqli_query($conn, "SELECT * FROM materi WHERE id=$i
         <div class="mb-2">
     <label>File PDF Saat Ini</label><br>
 
-    <?php if (!empty($data['file_pdf'])) { ?>
-        <a href="../../uploads/materi/<?= $data['file_pdf']; ?>" 
-           target="_blank" 
-           class="btn btn-sm btn-danger mb-2">
-            📄 Lihat PDF
-        </a>
-    <?php } else { ?>
-        <p class="text-muted">Belum ada file PDF</p>
-    <?php } ?>
+    <?php if (!empty($data['file_pdf'])): ?>
+
+    <div class="mb-3">
+
+        <label class="form-label fw-semibold">File PDF Saat Ini</label>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+
+            <!-- NAMA FILE -->
+            <span class="badge bg-secondary">
+                <?= $data['file_pdf']; ?>
+            </span>
+
+            <!-- BUTTON LIHAT -->
+            <a href="../../uploads/materi/<?= $data['file_pdf']; ?>" 
+               target="_blank" 
+               class="btn btn-sm btn-danger">
+                📄 Lihat
+            </a>
+
+        </div>
+
+    </div>
+
+<?php else: ?>
+
+    <p class="text-muted">Belum ada file PDF</p>
+
+<?php endif; ?>
 </div>
 
 <div class="mb-2">

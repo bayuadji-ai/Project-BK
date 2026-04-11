@@ -33,6 +33,12 @@ if ($_SESSION['role'] !== 'bk') {
 
     </div>
 
+    <?php if (isset($_GET['error'])): ?>
+    <div class="alert alert-danger">
+        <?= $_GET['error']; ?>
+    </div>
+<?php endif; ?>
+
     <!-- FORM CARD -->
     <div class="card shadow-sm">
 

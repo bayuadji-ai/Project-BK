@@ -35,6 +35,9 @@ mysqli_query($conn, "
     WHERE id=$id
 ");
 
+header("Location: ../bk/materi/index.php?success=Materi berhasil diupdate");
+exit;
+
 header("Location: ../bk/materi/index.php");
 exit;
 ?>
