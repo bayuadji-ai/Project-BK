@@ -226,10 +226,10 @@
       <div class="col-6 col-md-4 mb-3">
         <h6 class="fw-semibold">Menu</h6>
         <ul class="list-unstyled">
-          <li><a href="dashboard_siswa.php" class="footer-link">Dashboard</a></li>
-          <li><a href="curhat.php" class="footer-link">Curhat</a></li>
-          <li><a href="konseling.php" class="footer-link">Konseling</a></li>
-          <li><a href="materi.php" class="footer-link">Materi</a></li>
+          <li><a href="" class="footer-link">Dashboard</a></li>
+          <li><a href="" class="footer-link">Curhat</a></li>
+          <li><a href="" class="footer-link">Konseling</a></li>
+          <li><a href="" class="footer-link">Materi</a></li>
         </ul>
       </div>
 
@@ -237,8 +237,8 @@
       <div class="col-6 col-md-4 mb-3">
         <h6 class="fw-semibold">Informasi</h6>
         <ul class="list-unstyled">
-          <li><a href="kebijakan.php" class="footer-link">Kebijakan</a></li>
-          <li><a href="bantuan.php" class="footer-link">Bantuan</a></li>
+          <li><a href="" class="footer-link">Kebijakan</a></li>
+          <li><a href="" class="footer-link">Bantuan</a></li>
         </ul>
       </div>
 

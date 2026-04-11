@@ -33,6 +33,9 @@ if ($_SESSION['role'] !== 'bk') {
 
     <!-- CARD FORM -->
     <div class="card shadow-sm border-0">
+
+    header("Location: index.php?success=Konselor berhasil ditambahkan");
+    
         <div class="card-body p-4">
 
             <form action="../../process/add_konselor.php" method="POST" enctype="multipart/form-data">

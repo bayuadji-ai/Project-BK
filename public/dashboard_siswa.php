@@ -314,7 +314,7 @@ if ($_SESSION['role'] !== 'siswa') {
     <div class="menu-grid">
         <div class="card-menu pink">
             <h3>🧠 Curhat Antonim</h3>
-            <p>Tulis masalah lu secara anonim. Aman, gak ada yang tau identitas lu.</p>
+            <p>Tulis masalah kamu secara anonim. Aman, gak ada yang tau identitas kamu.</p>
         </div>
         <div class="card-menu green">
             <h3>📚 Sumber Belajar</h3>
@@ -415,7 +415,7 @@ if ($_SESSION['role'] !== 'siswa') {
           <li><a class="footer-link">Dashboard</a></li>
           <li><a class="footer-link">Curhat</a></li>
           <li><a class="footer-link">Konseling</a></li>
-          <li>< class="footer-link">Materi</a></li>
+          <li><a class="footer-link">Materi</a></li>
         </ul>
       </div>
 

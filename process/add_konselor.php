@@ -22,4 +22,17 @@ mysqli_query($conn, "
     VALUES ('$nama', '$jabatan', '$foto', '$no_wa')
 ");
 
+$allowed = ['jpg', 'jpeg', 'png'];
+$ext = strtolower(pathinfo($_FILES['foto']['name'], PATHINFO_EXTENSION));
+
+if (!in_array($ext, $allowed)) {
+    header("Location: ../bk/konselor/tambah.php?error=Format harus JPG/PNG");
+    exit;
+}
+
+if ($_FILES['foto']['size'] > 2 * 1024 * 1024) {
+    header("Location: ../bk/konselor/tambah.php?error=Max 2MB");
+    exit;
+}
+
 header("Location: ../bk/konselor/index.php");
